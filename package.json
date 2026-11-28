@@ -1,0 +1,22 @@
+{
+  "name": "imessage-support-agent-hosted",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "iMessage support agent hosted on Keiki: FAQ answers and handoff to your team, no servers to run.",
+  "license": "MIT",
+  "scripts": {
+    "sync": "bun src/sync.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "engines": { "node": ">=22.19.0" },
+  "dependencies": {
+    "@onkeiki/agents": "^0.1.7",
+    "effect": "^3.22.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^5.9.3"
+  }
+}

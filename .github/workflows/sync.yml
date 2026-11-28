@@ -1,0 +1,24 @@
+name: Sync to Keiki
+
+# Pushes the agent to Keiki on every push to main once you add a KEIKI_API_KEY repository secret.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      KEIKI_API_KEY: ${{ secrets.KEIKI_API_KEY }}
+    steps:
+      - if: env.KEIKI_API_KEY == ''
+        run: echo "KEIKI_API_KEY is not set; skipping sync."
+      - if: env.KEIKI_API_KEY != ''
+        uses: actions/checkout@v4
+      - if: env.KEIKI_API_KEY != ''
+        uses: oven-sh/setup-bun@v2
+      - if: env.KEIKI_API_KEY != ''
+        run: bun install
+      - if: env.KEIKI_API_KEY != ''
+        run: bun src/sync.ts
