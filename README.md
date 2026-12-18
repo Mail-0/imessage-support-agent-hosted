@@ -42,7 +42,7 @@ const kit = create({ ...agent, apiKey: process.env.KEIKI_API_KEY! })
 await kit.sync()
 ```
 
-`agent` in [`src/agent.ts`](src/agent.ts) is plain config: instructions, `model: 'keiki:auto'`, the `search_faq` tool and `escalation: { enabled: true, routes: {} }`.
+`agent` in [`src/agent.ts`](src/agent.ts) is plain config: instructions, `model: 'keiki:auto'`, the `search_faq` tool and the `escalation({ routes: {} })` plugin from `@onkeiki/agents-plugins/escalation`.
 
 | File | What it does |
 |---|---|
@@ -71,7 +71,7 @@ By default the agent uses `keiki:auto`, which lets Keiki choose how to handle ea
 
 ### Where do handoffs go?
 
-`escalation: { enabled: true }` gives the agent the `escalate` tool, and every escalation lands in the dashboard Handoffs queue. To also get a Slack or email notification, add a route on the agent in the dashboard.
+`escalation({ routes: {} })` gives the agent the `escalate` tool, and every escalation lands in the dashboard Handoffs queue. To also get a Slack or email notification, add a route on the agent in the dashboard.
 
 ### How do I answer from my real help center instead of a list?
 

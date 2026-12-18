@@ -7,7 +7,7 @@ export const searchFaqTool = defineTool({
   name: 'search_faq',
   description: 'Search the product FAQ for answers to a customer question. Returns the closest matches.',
   input: Schema.Struct({
-    query: Schema.String.annotations({ description: 'The customer question, in their words' }),
+    query: Schema.String.annotate({ description: 'The customer question, in their words' }),
   }),
   execute: ({ query }) => Effect.succeed({ matches: searchFaq(query) }),
 })

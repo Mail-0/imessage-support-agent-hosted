@@ -12,8 +12,9 @@
   },
   "engines": { "node": ">=22.19.0" },
   "dependencies": {
-    "@onkeiki/agents": "^0.1.7",
-    "effect": "^3.22.5"
+    "@onkeiki/agents": "^0.3.0",
+    "@onkeiki/agents-plugins": "^0.3.0",
+    "effect": "^4.2.1"
   },
   "devDependencies": {
     "@types/node": "^24",
